@@ -1,0 +1,27 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <div class="card-header">Measurements (latest 50)</div>
+  <div class="card-body">
+    {% if measurements %}
+      <div class="table-responsive">
+        <table class="table table-sm table-striped">
+          <thead><tr><th>Date/Time</th><th>Device</th><th>Value</th></tr></thead>
+          <tbody>
+            {% for m in measurements %}
+              <tr>
+                <td>{{ m.measured_at }}</td>
+                <td><a href="{% url 'device_detail' m.device.id %}">{{ m.device.name }}</a></td>
+                <td>{{ m.value }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-muted">No measurements available.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

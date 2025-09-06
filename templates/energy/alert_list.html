@@ -1,0 +1,18 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <div class="card-header">Alerts</div>
+  <div class="card-body">
+    {% if alerts %}
+      <ul class="list-group">
+        {% for a in alerts %}
+          <li class="list-group-item">{{ a.triggered_at }} — {{ a.device.name }} — {{ a.get_severity_display }} — {{ a.message }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-muted">No alerts.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
